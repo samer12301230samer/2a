@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دردشة فلسطين</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://z-cdn-media.chatglm.cn/files/f0366d07-577f-4282-84ee-af6b2b4a5e6c_green-nature-chromebook-wallpaper.jpg?auth_key=1864374462-fa8b81690f7b47aebc9c3066dcb2a907-0-3734f18fd148230b37eab97c9b53d2a9');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        
+        /* واجهة تسجيل الدخول */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .login-container.hidden {
+            display: none;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .login-subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        .avatar-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 3px solid #4CAF50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .avatar-preview:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-placeholder {
+            font-size: 40px;
+            color: #999;
+        }
+        
+        .avatar-upload-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .avatar-input {
+            display: none;
+        }
+        
+        .login-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #4CAF50;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* واجهة الدردشة */
+        .chat-app {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #4CAF50;
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .user-status {
+            font-size: 12px;
+            color: #4CAF50;
+        }
+        
+        .logout-btn {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(244, 67, 54, 0.2);
+        }
+        
+        .chat-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message-wrapper {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            max-width: 80%;
+        }
+        
+        .message-wrapper.my-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        
+        .message-wrapper.other-message {
+            align-self: flex-start;
+        }
+        
+        .message-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #4CAF50;
+            flex-shrink: 0;
+        }
+        
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .message-name {
+            font-size: 12px;
+            color: #666;
+            margin-right: 5px;
+        }
+        
+        .message {
+            max-width: 100%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.3s ease;
+            word-wrap: break-word;
+        }
+        
+        .message-wrapper.my-message .message {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .audio-message {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 8px 12px;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-width: 250px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .message-wrapper.my-message .audio-message {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+        
+        .audio-play-button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #4CAF50;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        
+        .message-wrapper.my-message .audio-play-button {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .audio-play-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .audio-play-button:active {
+            transform: scale(0.95);
+        }
+        
+        .audio-play-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .audio-waveform {
+            flex: 1;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 0 5px;
+        }
+        
+        .wave-bar {
+            width: 3px;
+            background: #4CAF50;
+            border-radius: 2px;
+            animation: wave 1.2s infinite ease-in-out;
+        }
+        
+        .message-wrapper.my-message .wave-bar {
+            background: white;
+        }
+        
+        .wave-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+        .wave-bar:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { height: 18px; animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { height: 14px; animation-delay: 0.4s; }
+        .wave-bar:nth-child(6) { height: 20px; animation-delay: 0.5s; }
+        .wave-bar:nth-child(7) { height: 16px; animation-delay: 0.6s; }
+        .wave-bar:nth-child(8) { height: 12px; animation-delay: 0.7s; }
+        .wave-bar:nth-child(9) { height: 18px; animation-delay: 0.8s; }
+        .wave-bar:nth-child(10) { height: 14px; animation-delay: 0.9s; }
+        .wave-bar:nth-child(11) { height: 10px; animation-delay: 1.0s; }
+        .wave-bar:nth-child(12) { height: 16px; animation-delay: 1.1s; }
+        
+        @keyframes wave {
+            0%, 60%, 100% { transform: scaleY(1); }
+            30% { transform: scaleY(1.5); }
+        }
+        
+        .audio-waveform.paused .wave-bar {
+            animation-play-state: paused;
+            opacity: 0.6;
+        }
+        
+        .audio-duration {
+            font-size: 12px;
+            color: #666;
+            margin-left: 5px;
+            flex-shrink: 0;
+        }
+        
+        .message-wrapper.my-message .audio-duration {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .image-message {
+            max-width: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .image-message:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-message img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .image-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .message-container {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: none;
+        }
+        
+        .message-input:focus {
+            background: white;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+        }
+        
+        .send-button, .record-button, .image-button {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .send-button {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 3px 8px rgba(76, 175, 80, 0.3);
+        }
+        
+        .send-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+        
+        .send-button:active {
+            transform: scale(0.98);
+        }
+        
+        .record-button {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            box-shadow: 0 3px 8px rgba(244, 67, 54, 0.3);
+            position: relative;
+        }
+        
+        .record-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+        }
+        
+        .record-button.recording {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(244, 67, 54, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(244, 67, 54, 0);
+            }
+        }
+        
+        .record-button.has-recording {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+        
+        .record-button:active {
+            transform: scale(0.98);
+        }
+        
+        .image-button {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            box-shadow: 0 3px 8px rgba(33, 150, 243, 0.3);
+        }
+        
+        .image-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+        }
+        
+        .image-button:active {
+            transform: scale(0.98);
+        }
+        
+        .send-icon, .record-icon, .image-icon {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* تخصيص شريط التمرير */
+        .messages-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .messages-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(76, 175, 80, 0.5);
+            border-radius: 10px;
+        }
+        
+        .messages-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(76, 175, 80, 0.7);
+        }
+        
+        .recording-timer {
+            position: absolute;
+            top: -30px;
+            right: 0;
+            background: rgba(244, 67, 54, 0.9);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: none;
+        }
+        
+        .record-button.recording .recording-timer {
+            display: block;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        /* قائمة المستخدمين المتصلين */
+        .users-sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .user-item:hover {
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .user-item.active {
+            background: rgba(76, 175, 80, 0.2);
+            border-right: 3px solid #4CAF50;
+        }
+        
+        .user-item-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #4CAF50;
+            flex-shrink: 0;
+        }
+        
+        .user-item-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-item-info {
+            flex: 1;
+        }
+        
+        .user-item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .user-item-status {
+            font-size: 12px;
+            color: #4CAF50;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #666;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .connection-status {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            z-index: 100;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f44336;
+        }
+        
+        .status-dot.connected {
+            background: #4CAF50;
+        }
+        
+        .status-dot.connecting {
+            background: #ff9800;
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- واجهة تسجيل الدخول -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="login-header">
+                <h2 class="login-title">مرحباً بك</h2>
+                <p class="login-subtitle">سجل دخولك للبدء في الدردشة</p>
+            </div>
+            
+            <div class="avatar-upload">
+                <div class="avatar-preview" id="avatarPreview">
+                    <span class="avatar-placeholder">👤</span>
+                </div>
+                <button class="avatar-upload-btn" id="avatarUploadBtn">اختر صورة شخصية</button>
+                <input type="file" id="avatarInput" class="avatar-input" accept="image/*">
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" id="loginTab">تسجيل الدخول</button>
+                <button class="tab-btn" id="registerTab">إنشاء حساب</button>
+            </div>
+            
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="tab-content active" id="loginContent">
+                <div class="form-group">
+                    <label class="form-label">اسم المستخدم</label>
+                    <input type="text" class="form-input" id="loginUsername" placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور (اختيارية)</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="أدخل كلمة المرور">
+                </div>
+                <button class="login-btn" id="loginBtn">دخول</button>
+            </div>
+            
+            <div class="tab-content" id="registerContent">
+                <div class="form-group">
+                    <label class="form-label">اسم المستخدم</label>
+                    <input type="text" class="form-input" id="registerUsername" placeholder="اختر اسم مستخدم">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور (اختيارية)</label>
+                    <input type="password" class="form-input" id="registerPassword" placeholder="اختر كلمة مرور">
+                </div>
+                <button class="login-btn" id="registerBtn">إنشاء حساب</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- واجهة الدردشة -->
+    <div class="chat-app" id="chatApp" style="display: none;">
+        <div class="chat-header">
+            <div class="user-avatar" id="headerAvatar">
+                <img src="" alt="User">
+            </div>
+            <div class="user-info">
+                <div class="user-name" id="headerUsername">المستخدم</div>
+                <div class="user-status">متصل الآن</div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">تسجيل خروج</button>
+        </div>
+        
+        <div class="chat-body">
+            <div class="messages-container" id="messagesContainer">
+                <!-- الرسائل ستظهر هنا -->
+            </div>
+            
+            <div class="users-sidebar">
+                <div class="sidebar-title">المستخدمون المتصلون</div>
+                <div id="usersList">
+                    <!-- قائمة المستخدمين ستظهر هنا -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="message-container">
+            <input type="text" class="message-input" id="messageInput" placeholder="اكتب رسالتك هنا...">
+            <button class="image-button" id="imageButton">
+                <svg class="image-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+            </button>
+            <button class="record-button" id="recordButton">
+                <div class="recording-timer" id="recordingTimer">00:00</div>
+                <svg class="record-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+            </button>
+            <button class="send-button" id="sendButton">
+                <svg class="send-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <div class="connection-status" id="connectionStatus">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">جاري الاتصال...</span>
+    </div>
+    
+    <input type="file" id="fileInput" class="file-input" accept="image/*">
+    
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <img id="modalImage" src="" alt="صورة مكبرة">
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    
+    <script>
+        // إعداد Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfis3pUIAVldnalzNav6DqMuv4hAsQF1M",
+            authDomain: "chat-palestine.firebaseapp.com",
+            projectId: "chat-palestine",
+            storageBucket: "chat-palestine.firebasestorage.app",
+            messagingSenderId: "570176300061",
+            appId: "1:570176300061:web:fc3a9c0a8cdc2cd01352f4",
+            measurementId: "G-8B62TV0DZW"
+        };
+
+        // تهيئة Firebase بدون المصادقة
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        
+        // بيانات المستخدمين المحفوظة
+        let currentUser = null;
+        let userAvatar = null;
+        let onlineUsers = {};
+        
+        // عناصر واجهة تسجيل الدخول
+        const loginContainer = document.getElementById('loginContainer');
+        const chatApp = document.getElementById('chatApp');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginContent = document.getElementById('loginContent');
+        const registerContent = document.getElementById('registerContent');
+        const errorMessage = document.getElementById('errorMessage');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const avatarInput = document.getElementById('avatarInput');
+        const avatarUploadBtn = document.getElementById('avatarUploadBtn');
+        
+        // عناصر واجهة الدردشة
+        const headerAvatar = document.getElementById('headerAvatar');
+        const headerUsername = document.getElementById('headerUsername');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const recordButton = document.getElementById('recordButton');
+        const imageButton = document.getElementById('imageButton');
+        const fileInput = document.getElementById('fileInput');
+        const recordingTimer = document.getElementById('recordingTimer');
+        const imageModal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const closeModal = document.getElementById('closeModal');
+        const usersList = document.getElementById('usersList');
+        const connectionStatus = document.getElementById('connectionStatus');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        let hasRecording = false;
+        let recordingStartTime;
+        let recordingInterval;
+        let audioStream;
+        let messagesRef;
+        let usersRef;
+        let typingTimeout;
+        
+        // التبويب بين تسجيل الدخول وإنشاء حساب
+        loginTab.addEventListener('click', function() {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginContent.classList.add('active');
+            registerContent.classList.remove('active');
+            hideError();
+        });
+        
+        registerTab.addEventListener('click', function() {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerContent.classList.add('active');
+            loginContent.classList.remove('active');
+            hideError();
+        });
+        
+        // عرض رسالة الخطأ
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+        }
+        
+        // إخفاء رسالة الخطأ
+        function hideError() {
+            errorMessage.classList.remove('show');
+        }
+        
+        // تحديث حالة الاتصال
+        function updateConnectionStatus(status) {
+            switch(status) {
+                case 'connecting':
+                    statusDot.className = 'status-dot connecting';
+                    statusText.textContent = 'جاري الاتصال...';
+                    break;
+                case 'connected':
+                    statusDot.className = 'status-dot connected';
+                    statusText.textContent = 'متصل';
+                    break;
+                case 'disconnected':
+                    statusDot.className = 'status-dot';
+                    statusText.textContent = 'غير متصل';
+                    break;
+            }
+        }
+        
+        // تحميل الصورة الشخصية
+        avatarUploadBtn.addEventListener('click', function() {
+            avatarInput.click();
+        });
+        
+        avatarInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    userAvatar = event.target.result;
+                    avatarPreview.innerHTML = `<img src="${userAvatar}" alt="Avatar">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // تسجيل الدخول
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username) {
+                showError('الرجاء إدخال اسم المستخدم');
+                return;
+            }
+            
+            // إنشاء معرف فريد للمستخدم
+            const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            
+            currentUser = {
+                uid: userId,
+                username: username,
+                avatar: userAvatar,
+                password: password
+            };
+            
+            // حفظ بيانات المستخدم في قاعدة البيانات
+            database.ref('users/' + currentUser.uid).set({
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                password: currentUser.password,
+                online: true,
+                lastSeen: firebase.database.ServerValue.TIMESTAMP
+            });
+            
+            enterChat();
+        });
+        
+        // إنشاء حساب جديد
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            
+            if (!username) {
+                showError('الرجاء إدخال اسم المستخدم');
+                return;
+            }
+            
+            // إنشاء معرف فريد للمستخدم
+            const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            
+            currentUser = {
+                uid: userId,
+                username: username,
+                avatar: userAvatar,
+                password: password
+            };
+            
+            // حفظ بيانات المستخدم في قاعدة البيانات
+            database.ref('users/' + currentUser.uid).set({
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                password: currentUser.password,
+                online: true,
+                lastSeen: firebase.database.ServerValue.TIMESTAMP
+            });
+            
+            enterChat();
+        });
+        
+        // الدخول إلى الدردشة
+        function enterChat() {
+            loginContainer.classList.add('hidden');
+            chatApp.style.display = 'flex';
+            
+            // تحديث معلومات المستخدم في الهيدر
+            headerUsername.textContent = currentUser.username;
+            if (currentUser.avatar) {
+                headerAvatar.innerHTML = `<img src="${currentUser.avatar}" alt="User">`;
+            } else {
+                headerAvatar.innerHTML = `<div style="width: 100%; height: 100%; background: #4CAF50; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold;">${currentUser.username[0].toUpperCase()}</div>`;
+            }
+            
+            // تهيئة الميكروفون
+            initializeMicrophone();
+            
+            // تحديث حالة الاتصال
+            updateConnectionStatus('connecting');
+            
+            // الاستماع لتغييرات حالة الاتصال
+            database.ref('.info/connected').on('value', (snapshot) => {
+                if (snapshot.val() === true) {
+                    updateConnectionStatus('connected');
+                    
+                    // تحديث حالة المستخدم إلى متصل
+                    database.ref('users/' + currentUser.uid).update({
+                        online: true,
+                        lastSeen: firebase.database.ServerValue.TIMESTAMP
+                    });
+                    
+                    // إعداد مرجع الرسائل
+                    messagesRef = database.ref('messages');
+                    usersRef = database.ref('users');
+                    
+                    // الاستماع للرسائل الجديدة
+                    messagesRef.on('child_added', (snapshot) => {
+                        const message = snapshot.val();
+                        addMessageToUI(message);
+                    });
+                    
+                    // الاستماع للمستخدمين المتصلين
+                    usersRef.on('value', (snapshot) => {
+                        onlineUsers = snapshot.val() || {};
+                        updateUsersList();
+                    });
+                } else {
+                    updateConnectionStatus('disconnected');
+                }
+            });
+            
+            // عند انقطاع الاتصال
+            database.ref('.info/connected').on('value', (snapshot) => {
+                if (snapshot.val() === false) {
+                    updateConnectionStatus('disconnected');
+                }
+            });
+        }
+        
+        // تحديث قائمة المستخدمين المتصلين
+        function updateUsersList() {
+            usersList.innerHTML = '';
+            
+            Object.keys(onlineUsers).forEach(userId => {
+                const user = onlineUsers[userId];
+                
+                // تجاهل المستخدم الحالي
+                if (userId === currentUser.uid) return;
+                
+                // عرض المستخدمين المتصلين فقط
+                if (user.online) {
+                    const userItem = document.createElement('div');
+                    userItem.className = 'user-item';
+                    userItem.dataset.userId = userId;
+                    
+                    const userAvatar = document.createElement('div');
+                    userAvatar.className = 'user-item-avatar';
+                    
+                    if (user.avatar) {
+                        userAvatar.innerHTML = `<img src="${user.avatar}" alt="${user.username}">`;
+                    } else {
+                        userAvatar.innerHTML = `<div style="width: 100%; height: 100%; background: #4CAF50; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold;">${user.username[0].toUpperCase()}</div>`;
+                    }
+                    
+                    const userInfo = document.createElement('div');
+                    userInfo.className = 'user-item-info';
+                    
+                    const userName = document.createElement('div');
+                    userName.className = 'user-item-name';
+                    userName.textContent = user.username;
+                    
+                    const userStatus = document.createElement('div');
+                    userStatus.className = 'user-item-status';
+                    userStatus.textContent = 'متصل';
+                    
+                    userInfo.appendChild(userName);
+                    userInfo.appendChild(userStatus);
+                    
+                    userItem.appendChild(userAvatar);
+                    userItem.appendChild(userInfo);
+                    
+                    usersList.appendChild(userItem);
+                }
+            });
+        }
+        
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', function() {
+            // تحديث حالة المستخدم إلى غير متصل
+            if (currentUser) {
+                database.ref('users/' + currentUser.uid).update({
+                    online: false,
+                    lastSeen: firebase.database.ServerValue.TIMESTAMP
+                });
+            }
+            
+            currentUser = null;
+            userAvatar = null;
+            loginContainer.classList.remove('hidden');
+            chatApp.style.display = 'none';
+            
+            // إعادة تعيين النماذج
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('registerUsername').value = '';
+            document.getElementById('registerPassword').value = '';
+            avatarPreview.innerHTML = '<span class="avatar-placeholder">👤</span>';
+            hideError();
+            
+            // مسح الرسائل
+            messagesContainer.innerHTML = '';
+            
+            // إخفاء حالة الاتصال
+            connectionStatus.style.display = 'none';
+        });
+        
+        // تهيئة الميكروفون
+        async function initializeMicrophone() {
+            try {
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                console.log('تم تهيئة الميكروفون بنجاح');
+            } catch (err) {
+                console.error('لا يمكن الوصول إلى الميكروفون:', err);
+            }
+        }
+        
+        // إضافة رسالة إلى واجهة المستخدم
+        function addMessageToUI(message) {
+            const messageWrapper = document.createElement('div');
+            
+            // تحديد ما إذا كانت الرسالة من المستخدم الحالي أو مستخدم آخر
+            if (message.userId === currentUser.uid) {
+                messageWrapper.className = 'message-wrapper my-message';
+            } else {
+                messageWrapper.className = 'message-wrapper other-message';
+            }
+            
+            const messageAvatar = document.createElement('div');
+            messageAvatar.className = 'message-avatar';
+            
+            // الحصول على بيانات المستخدم من قاعدة البيانات
+            database.ref('users/' + message.userId).once('value').then((snapshot) => {
+                const user = snapshot.val();
+                if (user) {
+                    if (user.avatar) {
+                        messageAvatar.innerHTML = `<img src="${user.avatar}" alt="${user.username}">`;
+                    } else {
+                        messageAvatar.innerHTML = `<div style="width: 100%; height: 100%; background: #4CAF50; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 12px;">${user.username[0].toUpperCase()}</div>`;
+                    }
+                }
+            });
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            const messageName = document.createElement('div');
+            messageName.className = 'message-name';
+            
+            // الحصول على اسم المستخدم من قاعدة البيانات
+            database.ref('users/' + message.userId).once('value').then((snapshot) => {
+                const user = snapshot.val();
+                if (user) {
+                    messageName.textContent = user.username;
+                }
+            });
+            
+            // إضافة محتوى الرسالة حسب نوعها
+            if (message.type === 'text') {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message';
+                messageElement.textContent = message.content;
+                
+                messageContent.appendChild(messageName);
+                messageContent.appendChild(messageElement);
+            } else if (message.type === 'image') {
+                const imageMessage = document.createElement('div');
+                imageMessage.className = 'image-message';
+                
+                const img = document.createElement('img');
+                img.src = message.content;
+                img.alt = 'صورة';
+                
+                imageMessage.appendChild(img);
+                messageContent.appendChild(messageName);
+                messageContent.appendChild(imageMessage);
+                
+                // إضافة حدث النقر لتكبير الصورة
+                img.addEventListener('click', function() {
+                    modalImage.src = message.content;
+                    imageModal.classList.add('active');
+                });
+            } else if (message.type === 'audio') {
+                const audioMessage = document.createElement('div');
+                audioMessage.className = 'audio-message';
+                
+                // زر التشغيل
+                const playButton = document.createElement('button');
+                playButton.className = 'audio-play-button';
+                playButton.innerHTML = `
+                    <svg class="audio-play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                `;
+                
+                // موجة الصوت
+                const waveform = document.createElement('div');
+                waveform.className = 'audio-waveform paused';
+                for (let i = 0; i < 12; i++) {
+                    const bar = document.createElement('div');
+                    bar.className = 'wave-bar';
+                    waveform.appendChild(bar);
+                }
+                
+                // مدة الصوت
+                const duration = document.createElement('div');
+                duration.className = 'audio-duration';
+                duration.textContent = '0:00';
+                
+                // تجميع العناصر
+                audioMessage.appendChild(playButton);
+                audioMessage.appendChild(waveform);
+                audioMessage.appendChild(duration);
+                messageContent.appendChild(messageName);
+                messageContent.appendChild(audioMessage);
+                
+                // إنشاء عنصر الصوت
+                const audio = new Audio(message.content);
+                
+                // تحديث مدة الصوت عند تحميله
+                audio.addEventListener('loadedmetadata', () => {
+                    duration.textContent = formatTime(audio.duration);
+                });
+                
+                // التحكم في التشغيل
+                let isPlaying = false;
+                playButton.addEventListener('click', () => {
+                    if (isPlaying) {
+                        audio.pause();
+                        playButton.innerHTML = `
+                            <svg class="audio-play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        `;
+                        waveform.classList.add('paused');
+                    } else {
+                        audio.play();
+                        playButton.innerHTML = `
+                            <svg class="audio-play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="4" width="4" height="16"/>
+                                <rect x="14" y="4" width="4" height="16"/>
+                            </svg>
+                        `;
+                        waveform.classList.remove('paused');
+                    }
+                    isPlaying = !isPlaying;
+                });
+                
+                // إيقاف الموجة عند انتهاء الصوت
+                audio.addEventListener('ended', () => {
+                    isPlaying = false;
+                    playButton.innerHTML = `
+                        <svg class="audio-play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    `;
+                    waveform.classList.add('paused');
+                });
+            }
+            
+            messageWrapper.appendChild(messageAvatar);
+            messageWrapper.appendChild(messageContent);
+            messagesContainer.appendChild(messageWrapper);
+            
+            // التمرير إلى أسفل القائمة
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // إرسال رسالة نصية
+        function sendTextMessage(text) {
+            if (!text.trim()) return;
+            
+            const message = {
+                userId: currentUser.uid,
+                type: 'text',
+                content: text,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            // إرسال الرسالة إلى قاعدة البيانات
+            messagesRef.push(message);
+        }
+        
+        // إرسال رسالة صورة
+        function sendImageMessage(imageSrc) {
+            const message = {
+                userId: currentUser.uid,
+                type: 'image',
+                content: imageSrc,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            // إرسال الرسالة إلى قاعدة البيانات
+            messagesRef.push(message);
+        }
+        
+        // إرسال رسالة صوتية
+        function sendAudioMessage(audioBlob) {
+            // تحويل Blob إلى Data URL
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const audioUrl = event.target.result;
+                
+                const message = {
+                    userId: currentUser.uid,
+                    type: 'audio',
+                    content: audioUrl,
+                    timestamp: firebase.database.ServerValue.TIMESTAMP
+                };
+                
+                // إرسال الرسالة إلى قاعدة البيانات
+                messagesRef.push(message);
+            };
+            reader.readAsDataURL(audioBlob);
+        }
+        
+        // تنسيق الوقت لعرضه
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // تحديث مؤقت التسجيل
+        function updateRecordingTimer() {
+            const currentTime = Date.now();
+            const elapsedTime = Math.floor((currentTime - recordingStartTime) / 1000);
+            const minutes = Math.floor(elapsedTime / 60).toString().padStart(2, '0');
+            const seconds = (elapsedTime % 60).toString().padStart(2, '0');
+            recordingTimer.textContent = `${minutes}:${seconds}`;
+        }
+        
+        // بدء التسجيل
+        function startRecording() {
+            if (!audioStream) {
+                console.error('الميكروفون غير مهيأ');
+                return;
+            }
+            
+            mediaRecorder = new MediaRecorder(audioStream);
+            
+            mediaRecorder.ondataavailable = (event) => {
+                audioChunks.push(event.data);
+            };
+            
+            mediaRecorder.start();
+            isRecording = true;
+            hasRecording = true;
+            recordButton.classList.add('recording');
+            recordButton.classList.remove('has-recording');
+            recordingStartTime = Date.now();
+            recordingInterval = setInterval(updateRecordingTimer, 1000);
+        }
+        
+        // إيقاف التسجيل
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordButton.classList.remove('recording');
+                recordButton.classList.add('has-recording');
+                clearInterval(recordingInterval);
+                recordingTimer.textContent = '00:00';
+            }
+        }
+        
+        // إرسال التسجيل
+        function sendRecording() {
+            if (hasRecording && audioChunks.length > 0) {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                sendAudioMessage(audioBlob);
+                audioChunks = [];
+                hasRecording = false;
+                recordButton.classList.remove('has-recording');
+            }
+        }
+        
+        // إرسال رسالة نصية عند النقر على الزر
+        sendButton.addEventListener('click', function() {
+            const messageText = messageInput.value.trim();
+            if (messageText) {
+                sendTextMessage(messageText);
+                messageInput.value = '';
+            } else if (hasRecording) {
+                sendRecording();
+            }
+        });
+        
+        // إرسال رسالة عند الضغط على Enter
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const messageText = messageInput.value.trim();
+                if (messageText) {
+                    sendTextMessage(messageText);
+                    messageInput.value = '';
+                }
+            }
+        });
+        
+        // التعامل مع زر التسجيل
+        recordButton.addEventListener('click', function() {
+            if (isRecording) {
+                stopRecording();
+            } else if (hasRecording) {
+                sendRecording();
+            } else {
+                startRecording();
+            }
+        });
+        
+        // التعامل مع زر الصور
+        imageButton.addEventListener('click', function() {
+            fileInput.click();
+        });
+        
+        // التعامل مع اختيار الملف
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    sendImageMessage(event.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+            // إعادة تعيين قيمة الإدخال للسماح باختيار نفس الملف مرة أخرى
+            fileInput.value = '';
+        });
+        
+        // إغلاق النافذة المنبثقة عند النقر على زر الإغلاق
+        closeModal.addEventListener('click', function() {
+            imageModal.classList.remove('active');
+        });
+        
+        // إغلاق النافذة المنبثقة عند النقر خارج الصورة
+        imageModal.addEventListener('click', function(e) {
+            if (e.target === imageModal) {
+                imageModal.classList.remove('active');
+            }
+        });
+        
+        // إغلاق النافذة المنبثقة عند الضغط على مفتاح Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && imageModal.classList.contains('active')) {
+                imageModal.classList.remove('active');
+            }
+        });
+        
+        // التعامل مع حالة الكتابة
+        messageInput.addEventListener('input', function() {
+            // إرسال إشعار بأن المستخدم يكتب
+            if (currentUser) {
+                database.ref('users/' + currentUser.uid).update({
+                    typing: true
+                });
+                
+                // إلغاء المؤقت السابق
+                clearTimeout(typingTimeout);
+                
+                // تعيين مؤقت جديد لإيقاف حالة الكتابة بعد 3 ثواني
+                typingTimeout = setTimeout(() => {
+                    database.ref('users/' + currentUser.uid).update({
+                        typing: false
+                    });
+                }, 3000);
+            }
+        });
+        
+        // مراقبة تغييرات حالة الكتابة للمستخدمين الآخرين
+        database.ref('users').on('value', (snapshot) => {
+            const users = snapshot.val() || {};
+            
+            Object.keys(users).forEach(userId => {
+                // تجاهل المستخدم الحالي
+                if (userId === currentUser.uid) return;
+                
+                const user = users[userId];
+                const userItem = document.querySelector(`.user-item[data-user-id="${userId}"]`);
+                
+                if (userItem) {
+                    const userStatus = userItem.querySelector('.user-item-status');
+                    
+                    if (user.typing) {
+                        userStatus.innerHTML = `
+                            <div class="typing-indicator">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                        `;
+                    } else {
+                        userStatus.textContent = 'متصل';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
